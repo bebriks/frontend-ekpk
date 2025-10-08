@@ -1,0 +1,211 @@
+{
+	"info": {
+		"_postman_id": "1eef25db-9b9c-4641-9cb1-91b649a0a4bb",
+		"name": "REST API Copy",
+		"description": "Документация к эндпоинтам внутри папок Categories и Products",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46213597"
+	},
+	"item": [
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "all categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.aspros.ru/api/categories",
+							"protocol": "https",
+							"host": [
+								"api",
+								"aspros",
+								"ru"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "current category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.aspros.ru/api/categories/01990380-d6a2-73d7-8b10-cde6cd0ea188",
+							"protocol": "https",
+							"host": [
+								"api",
+								"aspros",
+								"ru"
+							],
+							"path": [
+								"api",
+								"categories",
+								"01990380-d6a2-73d7-8b10-cde6cd0ea188"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "current category by slug",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.aspros.ru/api/categories/vakuumnye-pakety",
+							"protocol": "https",
+							"host": [
+								"api",
+								"aspros",
+								"ru"
+							],
+							"path": [
+								"api",
+								"categories",
+								"vakuumnye-pakety"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "### 🧾 Как работает логика с категориями (categories)\n\nС категориями у нас сделана иерархия. То есть, категории могут иметь родительские и дочерние категории. Это как дерево: есть ствол, от него ветки, от веток — веточки поменьше.\n\n### 📦 Что такое Category?\n\nЭто обычная категория товаров. Например:\n\n- \"Металлопрокат\"\n    \n- \"Лакокрасочные материалы\"\n    \n- \"Электрика\"\n    \n- \"Провода\" (которая может быть внутри \"Электрики\")\n    \n\nВ объекте Category содержится основная информация о категории:\n\n- uuid — уникальный идентификатор этой категории (работай по нему!)\n    \n- name — название категории\n    \n- slug — слаг для URL'а (например, metalloprokat для ссылки)\n    \n- description — описание категории\n    \n- created_at, updated_at — когда создана/обновлена\n    \n\n---\n\n### 🔄 Связь между категориями (Иерархия)\n\nСамое интересное с категориями — это их связи:\n\n- Родительские категории (parents): Категория может находиться внутри другой категории. Например, \"Провода\" находится внутри \"Электрики\". В этом случае \"Электрика\" будет родительской категорией для \"Проводов\". У категории может быть несколько родительских категорий.\n    \n- Дочерние категории (children): Это категории, которые находятся внутри текущей категории. Для \"Электрики\" \"Провода\" будут дочерней категорией. У категории может быть много дочерних категорий.\n    \n\n---\n\n### 🔧 Как фронту работать с API\n\nКогда ты будешь запрашивать информацию о категориях, тебе понадобится получать их связи, чтобы построить навигацию или меню.\n\n#### ❓ Endpoint: Как получить данные по категории (включая родителей и детей)\n\nЧтобы получить информацию об одной категории со всеми её родителями и дочерними категориями (даже вложенными!), тебе нужно сделать GET-запрос:\n\nGET /api/categories/{uuid}\n\n  \n\n### 🧠 Что делать на фронте?\n\n- Для навигации / меню: Тебе, скорее всего, понадобится получить список всех корневых категорий (тех, у кого нет родителей) и затем рекурсивно выводить их children.\n    \n- Для хлебных крошек: Если ты находишься на странице конкретной категории, ты можешь использовать массив parents, чтобы построить путь от корневой категории до текущей.\n    \n- Для самой страницы категории: Выводи name, description, и список дочерних категорий из children (если они есть).\n    \n\n### 💬 Уточнения:\n\n- Всегда используй uuid для уникальной идентификации категорий.\n    \n- children может быть вложенным массивом, то есть у дочерних категорий тоже будут свои children (если они есть), и так далее. Это удобно для построения дерева.\n    \n- description может быть null или содержать JSON, будь готов к этому.\n    \n\n---\n\n### 🤝 Если коротко:\n\n- Category — это папка для товаров.\n    \n- Есть parents и children — для построения дерева категорий."
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "get all products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.aspros.ru/api/products",
+							"protocol": "https",
+							"host": [
+								"api",
+								"aspros",
+								"ru"
+							],
+							"path": [
+								"api",
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all products by category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.aspros.ru/api/products?category=01990380-d6c4-705e-89e8-4a927747884c",
+							"protocol": "https",
+							"host": [
+								"api",
+								"aspros",
+								"ru"
+							],
+							"path": [
+								"api",
+								"products"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "01990380-d6c4-705e-89e8-4a927747884c"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get current product by uuid",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.aspros.ru/api/products/01990380-ed60-7267-8198-b2a0c1777cb7",
+							"protocol": "https",
+							"host": [
+								"api",
+								"aspros",
+								"ru"
+							],
+							"path": [
+								"api",
+								"products",
+								"01990380-ed60-7267-8198-b2a0c1777cb7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get current product by slug",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.aspros.ru/api/products/slug/lenta-silikonizirovannaia-dlia-kurerskix-paketov-20mm5000m-23mkm-serebro-pet-9-stkor",
+							"protocol": "https",
+							"host": [
+								"api",
+								"aspros",
+								"ru"
+							],
+							"path": [
+								"api",
+								"products",
+								"slug",
+								"lenta-silikonizirovannaia-dlia-kurerskix-paketov-20mm5000m-23mkm-serebro-pet-9-stkor"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "---\n\n### 🧾 Как работает логика с товарами (products) и офферами (offers)\n\nНа бэкенде у нас две главные штуки, которые тесно связаны: Product и Offer.\n\n---\n\n### 📦 Что такое Product?\n\nЭто сам ТОВАР. То есть, если мы говорим о чем-то, что лежит на складе или что можно заказать, это Product.\n\nНапример:\n\n- Ламинат \"Дуб тёмный\"\n    \n- Швеллер 100x50x5\n    \n- Поддон 1200х800мм\n    \n\nВ объекте Product содержится основная информация о самом товаре:\n\n- name — название\n    \n- description — описание\n    \n- slug — слаг для URL'а (типа rulon-oboev для красивой ссылки)\n    \n- sku — артикул (уникальный код товара)\n    \n- image — ссылка на картинку товара\n    \n- uuid — уникальный идентификатор этого товара (работай по нему!)\n    \n\n---\n\n### 🧾 Что такое Offer?\n\nЭто КОНКРЕТНОЕ ТОРГОВОЕ ПРЕДЛОЖЕНИЕ по товару.\n\nФишка в том, что у одного Product может быть несколько Offer-ов.\n\nПример:\n\nProduct: Швеллер 100x50x5\n\n- Offer 1: Цена за штуку 500 руб (в наличии 12 шт.)\n    \n- Offer 2: Цена за упаковку 4500 руб (в наличии 3 упаковки)\n    \n- Offer 3: Цена по спецтарифу 470 руб (акция, 5 шт.)\n    \n\nТо есть:\n\n- 🟢 Product — это «что продаём»,\n    \n- 🔵 Offer — это «по какой цене, в какой единице, в каком формате, сколько есть в наличии».\n    \n\n---\n\n### 🔄 Связь между ними\n\n- Один Product может иметь несколько Offer-ов.\n    \n- Offer всегда принадлежит только одному Product.\n    \n\n---\n\n### 🔧 Как фронту работать с API\n\nКогда ты запрашиваешь товар с бэкенда, ты будешь получать его в виде JSON.\n\n#### ❓ Endpoint: Как получить данные по товару (включая офферы)\n\nЧтобы получить информацию об одном товаре со всеми его предложениями (офферами), тебе нужно сделать GET-запрос:\n\nGET /api/products/{uuid} (или /slug/{slug})\n\nВажно: внутри будет инфа о самом товаре и все его офферы\n\n#### ✅ Ответ (пример):\n\nВот как будет выглядеть ответ для одного товара с офферами:\n\nJSON\n\n{\n\n\"uuid\": \"0e8f8d50-15c6-4ccf-a6d5-f394af4d985a\",\n\n\"external_id\": \"1C-000123\",\n\n\"name\": \"Швеллер 100x50x5\",\n\n\"sku\": \"ШВ100505\",\n\n\"description\": \"Прочный швеллер для металлоконструкций.\",\n\n\"slug\": \"shveller-100x50x5\",\n\n\"thickness\": 5.0,\n\n\"width\": 50.0,\n\n\"height\": 100.0,\n\n\"volume\": 2500.0,\n\n\"weight\": 7.5,\n\n\"image\": \"[https://site.com/images/shveller.jpg\"](https://site.com/images/shveller.jpg),\n\n\"category_uuid\": \"6e4a3...\",\n\n\"offers\": \\[ // Вот тут и будут твои офферы!\n\n```\n{\n  \"uuid\": \"a1...\",\n  \"external_id\": \"1C-OFFER-01\",\n  \"name\": \"Швеллер 100x50x5 — цена за штуку\",\n  \"base_unit_name_full\": \"Штука\", // Полное название единицы измерения (например, \"Штука\", \"Метр\", \"Килограмм\")\n  \"base_unit_international_abbr\": \"pc.\", // Международное сокращение (например, \"pc.\", \"m\", \"kg\")\n  \"article\": \"OFF001\", // Артикул предложения\n  \"barcode\": \"4601234567890\", // Штрихкод предложения\n  \"price_type_name\": \"Розничная\", // Название типа цены (Розничная, Оптовая, Акция)\n  \"price_value\": 500.00, // Сама цена\n  \"price_currency\": \"RUB\", // Валюта\n  \"price_display_text\": \"500 ₽\", // Текст для отображения цены, если надо красиво\n  \"quantity\": 12.0 // Доступное количество этого предложения\n},\n{\n  \"uuid\": \"b2...\",\n  \"external_id\": \"1C-OFFER-02\",\n  \"name\": \"Швеллер 100x50x5 — упаковка\",\n  \"base_unit_name_full\": \"Упаковка\",\n  \"base_unit_international_abbr\": \"pack.\",\n  \"article\": \"OFF002\",\n  \"barcode\": \"4601234567891\",\n  \"price_type_name\": \"Оптовая\",\n  \"price_value\": 4500.00,\n  \"price_currency\": \"RUB\",\n  \"quantity\": 3.0\n}\n\n ```\n\n\\],\n\n\"created_at\": \"2025-07-22T12:34:56.000000Z\",\n\n\"updated_at\": \"2025-07-22T12:34:56.000000Z\"\n\n}\n\n---\n\n### 🧠 Что делать на фронте?\n\n- Отображаешь инфу о товаре из верхнего блока (как обычно: name, image, description, габариты и т.д.).\n    \n- Ниже выводишь все offers этого товара (они придут в массиве offers). Для каждого оффера тебе нужны:\n    \n    - name — Название предложения\n        \n    - price_value — Цена\n        \n    - price_currency — Валюта\n        \n    - quantity — Доступное количество\n        \n    - base_unit_name_full (или base_unit_international_abbr) — Единица измерения (шт., упак., м)\n        \n    - article / barcode — Артикул / Штрихкод (если надо показать)\n        \n\n---\n\n### 💬 Уточнения:\n\n- Вся цена, остатки и т.п. идут ИЗ OFFERS, не из самого Product. Product – это просто карточка.\n    \n- В offers может быть несколько цен на один и тот же товар (по разным типам: розница, опт, акция и т.п. – смотри поле price_type_name).\n    \n- Работай по UUID — это уникальные ID для всего, они не меняются.\n    \n\n---\n\n### 🤝 Если коротко:\n\n- Product — это карточка товара.\n    \n- Offer — это вариант покупки (конкретная цена/количество).\n    \n- Один товар — несколько вариантов покупки."
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "id",
+			"value": "1"
+		},
+		{
+			"key": "base_url",
+			"value": "https://postman-rest-api-learner.glitch.me/"
+		}
+	]
+}
