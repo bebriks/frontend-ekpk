@@ -1,35 +1,22 @@
-import { useEffect } from "react"
-import { useAppDispatch, useAppSelector } from "../../service/hooks"
-import { fetchProducts } from "../../service/reducers/product-reducer"
-import { Card } from "../../components/card"
-import { Divider } from "../../components/divider"
+import { Routes, Route } from 'react-router-dom';
+import { Products } from '../../pages/products';
+import { CartPage } from '../../pages/cart';
 
 function Main() {
-
-  const products = useAppSelector((state) => state.products)
-  const loading = useAppSelector((state) => state.products.loading)
-  const error = useAppSelector((state) => state.products.error)
-  const dispatch = useAppDispatch()
-
-  useEffect(() => {
-    dispatch(
-      fetchProducts()
-    )
-  }, [dispatch])
-
-  if (loading) return <div>Loading...</div>
-  if (error) return <div>Error: {error}</div>
-
-  return (
-    <div className="">
-      <Divider />
-      <div className="flex flex-wrap gap-[10px] justify-center">
-        {products.data.map((product) => (
-          <Card key={product.uuid} {...product}/>
-        ))}
-      </div>
-    </div>
-  )
+    return (
+        <div className="flex w-full">
+            <div className="flex w-full gap-[10px] justify-center">
+                <Routes>
+                    <Route path="/" element={<Products />} />
+                    <Route
+                        path="/products/:categoryId"
+                        element={<Products />}
+                    />
+                    <Route path="/cart" element={<CartPage />} />
+                </Routes>
+            </div>
+        </div>
+    );
 }
 
-export { Main }
+export { Main };

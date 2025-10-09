@@ -1,13 +1,13 @@
-import { Header } from './blocks/header'
-import { Main } from './blocks/main'
+import { Header } from './blocks/header';
+import { Main } from './blocks/main';
 
 function App() {
-  return (
-    <div className="app">
-      <Header />
-      <Main />
-    </div>
-  )
+    return (
+        <div className="app">
+            <Header />
+            <Main />
+        </div>
+    );
 }
 
-export default App
+export default App;

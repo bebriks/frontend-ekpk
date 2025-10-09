@@ -1,47 +1,62 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-  --blue-color: #00B0FF;
-  --green-color: rgba(42, 200, 77, 1);
-  --blue-color_active: #43C5FF;
-  --black-color: #2C2C2C;
-  --gray-stroke: rgba(223, 223, 223, 1);
-  --gray: rgba(154, 154, 154, 1);
-  --stroke: #D4D4D4;
-  --background: #F5F7FB;
-  --white-color: #FFFFFF;
+    --blue-color: rgb(0, 176, 255);
+    --green-color: rgba(42, 200, 77, 1);
+    --blue-color_active: #43c5ff;
+    --black-color: rgb(44, 44, 44);
+    --gray-stroke: rgba(223, 223, 223, 1);
+    --gray: rgba(154, 154, 154, 1);
+    --stroke: rgb(212, 212, 212);
+    --background: rgb(245, 247, 251);
+    --white-color: #ffffff;
 
-  font-family: "Manrope", sans-serif;
+    font-family: 'Manrope', sans-serif;
 }
 #root {
-  max-width: 1440px;
-  margin: 0 auto;
-  text-align: center;
-  align-items: center;
+    max-width: 1440px;
+    margin: 0 auto;
+    text-align: center;
+    align-items: center;
 }
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 body {
-  background-color: var(--background);
-  color: var(--black-color);
+    background-color: var(--background);
+    color: var(--black-color);
 }
 .app {
-  display: flex;
-  flex-flow: column;
-  justify-content: center;
-  justify-items: center;
-  align-items: center;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+}
+.filter-red:hover,
+.filter-red:active {
+    filter: invert(34%) sepia(23%) saturate(3203%) hue-rotate(324deg)
+        brightness(86%) contrast(118%);
 }
 @theme {
-  --color-gray: rgba(154, 154, 154, 1);
+    --color-gray: rgba(154, 154, 154, 1);
+    --color-background: rgb(245, 247, 251);
+    --color-black: rgb(44, 44, 44);
+    --color-blue: rgba(67, 197, 255, 1);
+    --color-deep-blue: rgba(0, 176, 255, 1);
+    --color-stroke: rgb(212, 212, 212);
+    --color-light-green: rgba(237, 255, 241, 1);
+    --color-green: rgba(42, 200, 77, 1);
+    --color-red: rgba(200, 42, 45, 1);
 }
 @theme {
-  --breakpoint-mobile: 375px;
-  --breakpoint-laptop: 1024px;
-  --breakpoint-desktop: 1920px;
+    --breakpoint-mobile: 376px;
+    --breakpoint-laptop: 1024px;
+    --breakpoint-desktop: 1920px;
+    --breakpoint-2xl: 1440px;
 }
 @theme {
-  --text-xs--line-height: 140%;
-  --text-2xl--line-height: 130%;
+    --text-xs--line-height: 140%;
+    --text-ms--line-height: 140%;
+    --text-2xl--line-height: 130%;
 }

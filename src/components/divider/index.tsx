@@ -1,10 +1,16 @@
 function Divider() {
-  return (
-    <div className="flex p-[20px] justify-between content-start rounded-[10px] bg-white w-auto laptop:m-auto laptop:mb-[10px] laptop:w-[944px] desktop:w-[1440px] mb-[10px]">
-        <h1 className="text-2xl text-start laptop:text-[40px]/[140%] desktop:text-[40px]/[130%]">Вакуумные пакеты пакеты вакуумные</h1>
-        <img src="/public/Checkbox.svg" alt="checkbox" className="checkbox" />
-    </div>
-  )
+    return (
+        <div className="flex p-[20px] justify-between content-start rounded-[10px] bg-white w-auto laptop:m-auto laptop:mb-[10px] laptop:w-[944px] desktop:w-[1440px] mb-[10px]">
+            <h1 className="text-2xl text-start laptop:text-[40px]/[140%] desktop:text-[40px]/[130%]">
+                Вакуумные пакеты пакеты вакуумные
+            </h1>
+            <img
+                src="/public/Checkbox.svg"
+                alt="checkbox"
+                className="checkbox"
+            />
+        </div>
+    );
 }
 
-export { Divider }
+export { Divider };
