@@ -106,7 +106,7 @@ function Card(props: IProduct, className?: string) {
                 />
                 <button
                     onClick={handleAddToCart}
-                    className="bg-blue active:bg-[var(--blue-color_active)] rounded-[10px] text-white align-middle pt-[14px] pb-[14px] laptop:text-lg/[140%] text-sm/[140%] font-bold laptop:before:content-['Добавить_в_корзину'] before:content-['Смотреть_все'] mb-[20px] laptop:m-0 laptop:w-[209px] desktop:w-[222px] w-[142px]"
+                    className="bg-blue active:bg-[var(--blue-color_active)] rounded-[10px] text-white align-middle pt-[14px] pb-[14px] laptop:text-lg/[140%] text-sm/[140%] font-bold laptop:before:content-['Добавить_в_корзину'] before:content-['Смотреть_все'] mb-[20px] laptop:m-0 laptop:w-[209px] desktop:w-[222px] w-[142px] cursor-pointer"
                 ></button>
             </div>
         </div>

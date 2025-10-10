@@ -2,9 +2,11 @@ import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../../service/hooks';
 import { fetchProducts } from '../../service/reducers/product-reducer';
 import { Card } from '../../components/card';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { fetchCategoryById } from '../../service/reducers/categories-reducer';
 
 function ProductList() {
+    const params = useParams();
     const products = useAppSelector((state) => state.products);
     const category = useAppSelector(
         (state) => state.categories.currentCategoryId,
@@ -15,19 +17,22 @@ function ProductList() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (category) {
-            navigate(`/products/${category}`);
+        if (params.categoryId) {
+            dispatch(
+                fetchProducts({
+                    categoryId: params.categoryId,
+                }),
+            );
+            dispatch(fetchCategoryById(params?.categoryId));
+        } else {
+            dispatch(fetchProducts({}));
         }
-        dispatch(
-            fetchProducts({
-                categoryId: category,
-            }),
-        );
-    }, [dispatch, category, navigate]);
+    }, [dispatch, category, navigate, params.categoryId]);
 
     if (loading) return <div>Loading...</div>;
     if (error) return <div>Error: {error}</div>;
-
+    if (products.data.length === 0)
+        return <div className="text-2xl">Ничего нет</div>;
     return (
         <div className="flex flex-wrap gap-[10px] justify-center">
             {products.data.map((product) => (

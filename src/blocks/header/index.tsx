@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 
 function Header() {
     return (
-        <div className="flex justify-between p-5 w-full overflow-hidden rounded-xl bg-white laptop:max-w-[944px] desktop:max-w-[1440px] m-[20px]">
-            <div className="">
+        <div className="flex justify-between p-5 w-full overflow-hidden rounded-xl bg-white laptop:max-w-[944px] desktop:max-w-[1440px] m-[20px] laptop:mb-[50px]">
+            <Link to={'/'}>
                 <svg
                     width="153"
                     height="19"
@@ -24,7 +24,7 @@ function Header() {
                         fill="#2C2C2C"
                     />
                 </svg>
-            </div>
+            </Link>
             <nav className="flex items-center gap-6">
                 <Link to="/" className="text-gray-700 hover:text-blue-600">
                     Каталог

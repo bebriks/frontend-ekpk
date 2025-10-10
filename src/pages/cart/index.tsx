@@ -82,7 +82,7 @@ export const CartPage = () => {
     }
 
     return (
-        <div className="w-full min-h-screen mobile:max-w-[944px] laptop:max-w-[1440px] mx-auto">
+        <div className="w-full min-h-screen laptop:max-w-[944px] desktop:max-w-[1440px] mx-auto">
             <div className="w-full">
                 <div className="w-full">
                     <div className="w-full grid grid-cols-3 items-center mb-[20px] mobile:mb-[30px]">
@@ -103,7 +103,7 @@ export const CartPage = () => {
                         <div className="justify-self-end"></div>
                     </div>
 
-                    <div className="flex flex-col laptop:flex-row gap-2.5">
+                    <div className="flex flex-col laptop:flex-row gap-2.5 flex-wrap justify-center">
                         <div className="flex-1">
                             <div className="bg-white rounded-lg overflow-hidden">
                                 <div className="divide-y divide-gray-200">

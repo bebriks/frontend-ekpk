@@ -5,27 +5,29 @@ interface CategoryChildrenProps {
     parentCategory: ICategory;
     level: number;
     onCategoryClick: (category: ICategory) => void;
+    onCategoryHover: (category: ICategory) => void;
+    onCategoryHoverEnd: (category: ICategory) => void;
     openedCategoryPath: ICategory[];
     children: ICategory[];
+    isHovered?: boolean;
 }
 
 function CategoryChildren({
-    level,
     onCategoryClick,
+    onCategoryHover,
+    onCategoryHoverEnd,
     openedCategoryPath,
     children,
+    isHovered = false,
 }: CategoryChildrenProps) {
-    if (!children || children.length === 0) {
+    if (!children || children.length === 0 || !isHovered) {
         return null;
     }
 
     return (
         <div
-            className="inline-block absolute left-full top-0 border border-stroke bg-white rounded-[10px] z-10 py-[30px] min-w-[250px]"
-            style={{
-                marginLeft: `${level * 10}px`,
-                zIndex: 10 + level,
-            }}
+            className="inline-block absolute left-full top-0 border border-stroke bg-white rounded-[10px] z-10 py-[30px] min-w-[418px] "
+            onMouseEnter={(e) => e.stopPropagation()}
         >
             <div className="px-[4px]">
                 {children.map((child) => {
@@ -34,17 +36,21 @@ function CategoryChildren({
                     );
 
                     return (
-                        <div key={child.uuid} className="relative">
+                        <div
+                            key={child.uuid}
+                            className="relative"
+                            onMouseEnter={(e) => e.stopPropagation()}
+                        >
                             <CategoryItem
-                                className={`category-item px-[26px] rounded-[10px] hover:bg-background hover:text-black w-full ${
-                                    isInPath ? 'bg-blue-50 text-blue' : ''
+                                className={`category-item px-[26px] rounded-[10px] hover:bg-background hover:text-black w-full pt-[10px] ${
+                                    isInPath ? 'text-blue' : ''
                                 }`}
                                 props={{
                                     ...child,
                                     onCategoryClick,
-                                    isActive: isInPath,
-                                    isClicked: false,
                                 }}
+                                onMouseEnter={() => onCategoryHover(child)}
+                                onMouseLeave={() => onCategoryHoverEnd(child)}
                             />
                         </div>
                     );
