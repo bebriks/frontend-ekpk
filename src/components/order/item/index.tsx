@@ -1,4 +1,4 @@
-import type { ICartItem } from '../../../types/types';
+import type { ICartItem } from 'src/types/types';
 
 interface OrederItemProps {
     cartItem: ICartItem;

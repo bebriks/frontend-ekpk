@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { productSlice } from './reducers/product-reducer';
-import { categoriesSlice } from './reducers/categories-reducer';
-import { cartSlice } from './reducers/cart-reducer';
+import { productSlice } from '@service/reducers/product-reducer';
+import { categoriesSlice } from '@service/reducers/categories-reducer';
+import { cartSlice } from '@service/reducers/cart-reducer';
 
 export const store = configureStore({
     reducer: {

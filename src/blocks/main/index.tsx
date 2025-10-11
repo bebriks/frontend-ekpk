@@ -1,12 +1,11 @@
 import { Routes, Route } from 'react-router-dom';
-import { Products } from '../../pages/products';
-import { CartPage } from '../../pages/cart';
-import { Categories } from '../../pages/categories-aside';
-import { Divider } from '../../components/divider';
-import { useAppSelector } from '../../service/hooks';
-import Pagination from '../../components/pagination';
-import { ProductPage } from '../../pages/product';
-import { CategoriesMain } from '../../pages/categories-main';
+import { Products } from '@pages/products';
+import { CartPage } from '@pages/cart';
+import { Categories } from '@pages/categories-aside';
+import { Divider } from '@components/divider';
+import { useAppSelector } from '@service/hooks';
+import { ProductPage } from '@pages/product';
+import { CategoriesMain } from '@pages/categories-main';
 
 function Main() {
     const category = useAppSelector(
@@ -33,7 +32,6 @@ function Main() {
                     <Route path="/cart" element={<CartPage />} />
                 </Routes>
             </div>
-            <Pagination />
         </div>
     );
 }

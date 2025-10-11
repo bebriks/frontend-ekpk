@@ -1,16 +1,13 @@
 import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../../service/hooks';
-import { fetchProducts } from '../../service/reducers/product-reducer';
-import { Card } from '../../components/card';
+import { useAppDispatch, useAppSelector } from '@service/hooks';
+import { fetchProducts } from '@service/reducers/product-reducer';
+import { Card } from '@components/card';
 import { useParams } from 'react-router-dom';
-import { fetchCategoryById } from '../../service/reducers/categories-reducer';
+import { fetchCategoryById } from '@service/reducers/categories-reducer';
 
 function ProductList() {
     const params = useParams();
     const products = useAppSelector((state) => state.products);
-    const category = useAppSelector(
-        (state) => state.categories.currentCategoryId,
-    );
     const loading = useAppSelector((state) => state.products.loading);
     const error = useAppSelector((state) => state.products.error);
     const dispatch = useAppDispatch();
@@ -31,7 +28,7 @@ function ProductList() {
                 }),
             );
         }
-    }, [dispatch, category, params.categoryId, products.currentParams.page]);
+    }, [dispatch, params.categoryId, products.currentParams.page]);
 
     if (loading) return <div>Loading...</div>;
     if (error) return <div>Error: {error}</div>;

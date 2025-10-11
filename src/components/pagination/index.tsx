@@ -1,5 +1,5 @@
-import { useAppDispatch, useAppSelector } from '../../service/hooks';
-import { setParams } from '../../service/reducers/product-reducer';
+import { useAppDispatch, useAppSelector } from '@service/hooks';
+import { setParams } from '@service/reducers/product-reducer';
 
 const Pagination = () => {
     const dispatch = useAppDispatch();

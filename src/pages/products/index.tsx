@@ -1,5 +1,6 @@
-import { CategoriesList } from '../../components/list-of-categories';
-import { ProductList } from '../../components/product-list';
+import { CategoriesList } from '@components/list-of-categories';
+import Pagination from '@components/pagination';
+import { ProductList } from '@components/product-list';
 
 function Products() {
     return (
@@ -8,6 +9,7 @@ function Products() {
                 <CategoriesList />
                 <ProductList />
             </div>
+            <Pagination />
         </div>
     );
 }

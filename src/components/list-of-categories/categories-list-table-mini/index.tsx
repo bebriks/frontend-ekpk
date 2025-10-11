@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../../../service/hooks';
+import { useAppDispatch, useAppSelector } from '@service/hooks';
 
-import { fetchCategoryById } from '../../../service/reducers/categories-reducer';
+import { fetchCategoryById } from '@service/reducers/categories-reducer';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CategoryTableItemMini } from '../../category/category-table-item-mini';
+import { CategoryTableItemMini } from '@components/category/category-table-item-mini';
+import type { ICategory } from 'src/types/types';
 
 function CategoryTableListMini() {
     const { categoryId } = useParams();
@@ -39,10 +40,10 @@ function CategoryTableListMini() {
     if (error) return <div>Error: {error}</div>;
 
     return (
-        <div className="flex-1 p-6 bg-white h-fit rounded-[10px] laptop:rounded-[20px]">
-            <div className="flex flex-wrap gap-2.5 max-w">
+        <div className="flex p-7.5 bg-white h-fit rounded-[10px] laptop:rounded-[20px] w-full">
+            <div className="flex flex-wrap gap-2.5 w-full">
                 {category?.children &&
-                    category.children!.map((childCategory) => (
+                    category.children!.map((childCategory: ICategory) => (
                         <CategoryTableItemMini
                             key={childCategory.uuid}
                             category={childCategory}

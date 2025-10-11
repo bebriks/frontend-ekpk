@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../../service/hooks';
-import { fetchProducts } from '../../service/reducers/product-reducer';
+import { useAppDispatch, useAppSelector } from '@service/hooks';
+import { fetchProducts } from '@service/reducers/product-reducer';
 import {
     addToCart,
     incrementQuantity,
     decrementQuantity,
     selectCartItemQuantity,
-} from '../../service/reducers/cart-reducer';
-import { Counter } from '../../components/counter';
+} from '@service/reducers/cart-reducer';
+import { Counter } from '@components/counter';
+import type { IImage } from 'src/types/types';
+import placeholderImage from '/src/assets/placeholder.jpg'
 
 function ProductPage() {
     const { productSlug } = useParams();
@@ -103,32 +105,36 @@ function ProductPage() {
                         <div className="main-image mb-4">
                             <img
                                 src={
-                                    product.images[selectedImageIndex]
+                                    (product.images[selectedImageIndex]
                                         ?.card_url ||
-                                    product.images[0]?.card_url
+                                    product.images[0]?.card_url) || placeholderImage
                                 }
                                 alt={product.name}
-                                className="w-full h-96 object-contain rounded-lg border border-stroke"
+                                className="w-full h-96 object-contain rounded-lg"
                             />
                         </div>
                         <div className="thumbnails flex gap-2 overflow-x-auto">
-                            {product.images.map((image, index) => (
-                                <button
-                                    key={index}
-                                    onClick={() => setSelectedImageIndex(index)}
-                                    className={`flex-shrink-0 w-20 h-20 border-2 rounded-lg overflow-hidden ${
-                                        selectedImageIndex === index
-                                            ? 'border-blue-color'
-                                            : 'border-stroke'
-                                    }`}
-                                >
-                                    <img
-                                        src={image.card_url}
-                                        alt={`${product.name} ${index + 1}`}
-                                        className="w-full h-full object-cover"
-                                    />
-                                </button>
-                            ))}
+                            {product.images.map(
+                                (image: IImage, index: number) => (
+                                    <button
+                                        key={index}
+                                        onClick={() =>
+                                            setSelectedImageIndex(index)
+                                        }
+                                        className={`flex-shrink-0 w-20 h-20 border-2 rounded-lg overflow-hidden ${
+                                            selectedImageIndex === index
+                                                ? 'border-blue-color'
+                                                : 'border-stroke'
+                                        }`}
+                                    >
+                                        <img
+                                            src={image.card_url}
+                                            alt={`${product.name} ${index + 1}`}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </button>
+                                ),
+                            )}
                         </div>
                     </div>
 
@@ -183,7 +189,7 @@ function ProductPage() {
                             >
                                 {isAvailable
                                     ? 'Добавить в корзину'
-                                    : 'Нет в наличии'}
+                                    : 'под заказ'}
                             </button>
                         )}
 

@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../../service/hooks';
+import { useAppDispatch, useAppSelector } from '@service/hooks';
 import {
     selectIsInCart,
     selectCartItemQuantity,
     addToCart,
     removeFromCart,
     updateQuantity,
-} from '../../service/reducers/cart-reducer';
+} from '@service/reducers/cart-reducer';
 import type { IProduct } from '../../types/types';
-import { Counter } from '../counter';
+import { Counter } from '@components/counter';
+import placeholderImage from '/src/assets/placeholder.jpg'
 
 function Card(props: IProduct, className?: string) {
     const { article, name, images, offers_min_price, slug } = props;
@@ -62,7 +63,7 @@ function Card(props: IProduct, className?: string) {
                 >
                     <img
                         src={
-                            images[0]?.card_url || '../../../public/image 9.jpg'
+                            images[0]?.card_url || placeholderImage
                         }
                         alt="pack"
                         className="rounded-s-[6] mb-[10px] laptop:p-0 laptop:mb-[20px] pt-[20px]"

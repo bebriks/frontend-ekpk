@@ -1,5 +1,8 @@
-import type { IProduct } from '../../types/types';
-import { Counter } from '../counter';
+import type { IProduct } from 'src/types/types';
+import { Counter } from '@components/counter';
+import bucketImage from '/src/assets/Bucket.svg'
+import heartImage from '/src/assets/Heart.svg'
+import placeholderImage from '/src/assets/placeholder.jpg'
 
 interface CartItemProps {
     item: {
@@ -25,7 +28,7 @@ export const CartItem: React.FC<CartItemProps> = ({
                     <img
                         src={
                             item.product.images[0]?.card_url ||
-                            '../../../public/image 9.jpg'
+                            placeholderImage
                         }
                         alt="pack"
                         className="rounded-[4px] w-[78px] h-[78px] mobile:w-[87px] mobile:h-[87px]"
@@ -33,7 +36,7 @@ export const CartItem: React.FC<CartItemProps> = ({
                     <div className="flex justify-between mobile:hidden">
                         <button className="icon">
                             <img
-                                src="/public/Heart.svg"
+                                src={heartImage}
                                 alt="heart"
                                 className="heart p-[5px] bg-background rounded-[6px] cursor-pointer"
                             />
@@ -43,7 +46,7 @@ export const CartItem: React.FC<CartItemProps> = ({
                             onClick={() => onRemove(item.productUuid)}
                         >
                             <img
-                                src="/public/Bucket.svg"
+                                src={bucketImage}
                                 alt="bucket"
                                 className="bucket p-[5px] bg-background rounded-[6px] cursor-pointer"
                             />
@@ -98,7 +101,7 @@ export const CartItem: React.FC<CartItemProps> = ({
             <div className="hidden mobile:flex mobile:flex-col gap-[10px] desktop:flex-row">
                 <button className="icon">
                     <img
-                        src="/public/Heart.svg"
+                        src={heartImage}
                         alt="heart"
                         className="heart p-[5px] bg-background rounded-[6px] cursor-pointer"
                     />
@@ -108,7 +111,7 @@ export const CartItem: React.FC<CartItemProps> = ({
                     onClick={() => onRemove(item.productUuid)}
                 >
                     <img
-                        src="/public/Bucket.svg"
+                        src={bucketImage}
                         alt="bucket"
                         className="filter-red"
                     />

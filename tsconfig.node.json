@@ -6,6 +6,13 @@
         "module": "ESNext",
         "types": ["node"],
         "skipLibCheck": true,
+        "baseUrl": "./",
+        "paths": {
+            "@components/*": ["src/components/*"],
+            "@blocks/*": ["src/blocks/*"],
+            "@pages/*": ["src/pages/*"],
+            "@service/*": ["src/service/*"]
+        },
 
         /* Bundler mode */
         "moduleResolution": "bundler",

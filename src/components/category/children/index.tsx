@@ -1,12 +1,11 @@
 import type { ICategory } from '../../../types/types';
-import { CategoryItem } from '..';
+import { CategoryItem } from '@components/category';
 
 interface CategoryChildrenProps {
     parentCategory: ICategory;
     level: number;
     onCategoryClick: (category: ICategory) => void;
     onCategoryHover: (category: ICategory) => void;
-    onCategoryHoverEnd: (category: ICategory) => void;
     openedCategoryPath: ICategory[];
     children: ICategory[];
     isHovered?: boolean;
@@ -15,7 +14,6 @@ interface CategoryChildrenProps {
 function CategoryChildren({
     onCategoryClick,
     onCategoryHover,
-    onCategoryHoverEnd,
     openedCategoryPath,
     children,
     isHovered = false,
@@ -50,7 +48,6 @@ function CategoryChildren({
                                     onCategoryClick,
                                 }}
                                 onMouseEnter={() => onCategoryHover(child)}
-                                onMouseLeave={() => onCategoryHoverEnd(child)}
                             />
                         </div>
                     );

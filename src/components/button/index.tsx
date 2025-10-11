@@ -12,7 +12,7 @@ function Button({
     return (
         <button
             onClick={onClick}
-            className={`${className} bg-[var(--blue-color)] active:bg-[var(--blue-color_active)] rounded-[10px] text-[var(--white-color)] align-middle pt-[14px] pb-[14px] mobile:text-lg/[140%] text-sm/[140%] font-bold`}
+            className={`${className} cursor-pointer bg-[var(--blue-color)] active:bg-[var(--blue-color_active)] rounded-[10px] text-[var(--white-color)] align-middle pt-[14px] pb-[14px] mobile:text-lg/[140%] text-sm/[140%] font-bold`}
         >
             {children}
         </button>

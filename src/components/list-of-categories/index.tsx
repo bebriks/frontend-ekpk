@@ -1,13 +1,11 @@
 import { useEffect, useState, useRef } from 'react';
-import { useAppDispatch, useAppSelector } from '../../service/hooks';
-import { CategoryItem } from '../category';
-import { fetchCategories } from '../../service/reducers/categories-reducer';
-import type { ICategory } from '../../types/types';
-import { CategoryChildren } from '../category/children';
-import { setCurrentCategory } from '../../service/reducers/categories-reducer';
+import { useAppDispatch, useAppSelector } from '@service/hooks';
+import { CategoryItem } from '@components/category';
+import { fetchCategories, fetchChildCategories } from '@service/reducers/categories-reducer';
+import type { ICategory } from 'src/types/types';
+import { CategoryChildren } from '@components/category/children';
 import { useParams } from 'react-router-dom';
-import type { NodeRuntime } from 'node:inspector/promises';
-import { setParams } from '../../service/reducers/product-reducer';
+import { setParams } from '@service/reducers/product-reducer';
 
 function CategoriesList() {
     const { categoryId } = useParams();
@@ -16,79 +14,31 @@ function CategoriesList() {
     const error = useAppSelector((state) => state.categories.error);
     const dispatch = useAppDispatch();
 
-    const [openedCategoryPath, setOpenedCategoryPath] = useState<ICategory[]>(
-        [],
-    );
-    const [clickedCategory, setClickedCategory] = useState<ICategory | null>(
-        null,
-    );
-    const [loadedChildren, setLoadedChildren] = useState<{
-        [key: string]: ICategory[];
-    }>({});
-    const [hoveredCategory, setHoveredCategory] = useState<ICategory | null>(
-        null,
-    );
-    const [hoveredCategoryPath, setHoveredCategoryPath] = useState<ICategory[]>(
-        [],
-    );
+    const [openedCategoryPath, setOpenedCategoryPath] = useState<ICategory[]>([]);
+    const [loadedChildren, setLoadedChildren] = useState<{ [key: string]: ICategory[] }>({});
+    const [hoveredCategoryPath, setHoveredCategoryPath] = useState<ICategory[]>([]);
 
     const menuRef = useRef<HTMLDivElement>(null);
-    const hoverTimeoutRef = useRef<NodeRuntime | null>(null);
-
-    const fetchChildCategories = async (
-        categoryUuid: string,
-    ): Promise<ICategory[]> => {
-        try {
-            const response = await fetch(
-                `https://api.aspros.ru/api/categories/${categoryUuid}`,
-            );
-            if (!response.ok) {
-                throw new Error('Failed to fetch child categories');
-            }
-            const data = await response.json();
-            return data.data.children || [];
-        } catch (error) {
-            console.error('Error fetching child categories:', error);
-            return [];
-        }
-    };
 
     const handleCategoryClick = async (category: ICategory) => {
-        setClickedCategory(category);
-        setCurrentCategory(category.uuid);
-        setParams({ categoryId: category.uuid });
+        dispatch(setParams({ categoryId: category.uuid, page: 1 }));
+        
         if (!loadedChildren[category.uuid] && category.children === null) {
             const childCategories = await fetchChildCategories(category.uuid);
-            setLoadedChildren((prev) => ({
-                ...prev,
-                [category.uuid]: childCategories,
-            }));
+            setLoadedChildren(prev => ({ ...prev, [category.uuid]: childCategories }));
         }
 
-        const existingIndex = openedCategoryPath.findIndex(
-            (cat) => cat.uuid === category.uuid,
-        );
+        const existingIndex = openedCategoryPath.findIndex(cat => cat.uuid === category.uuid);
         if (existingIndex !== -1) {
-            setOpenedCategoryPath(
-                openedCategoryPath.slice(0, existingIndex + 1),
-            );
+            setOpenedCategoryPath(openedCategoryPath.slice(0, existingIndex + 1));
         } else {
-            const findCategoryPath = (
-                cats: ICategory[],
-                targetUuid: string,
-                currentPath: ICategory[] = [],
-            ): ICategory[] | null => {
+            const findCategoryPath = (cats: ICategory[], targetUuid: string, currentPath: ICategory[] = []): ICategory[] | null => {
                 for (const cat of cats) {
                     const newPath = [...currentPath, cat];
                     if (cat.uuid === targetUuid) return newPath;
-                    const childrenToCheck =
-                        loadedChildren[cat.uuid] || cat.children || [];
+                    const childrenToCheck = loadedChildren[cat.uuid] || cat.children || [];
                     if (childrenToCheck.length > 0) {
-                        const foundPath = findCategoryPath(
-                            childrenToCheck,
-                            targetUuid,
-                            newPath,
-                        );
+                        const foundPath = findCategoryPath(childrenToCheck, targetUuid, newPath);
                         if (foundPath) return foundPath;
                     }
                 }
@@ -96,54 +46,17 @@ function CategoriesList() {
             };
 
             const path = findCategoryPath(categories.data, category.uuid);
-            if (path) {
-                setOpenedCategoryPath(path);
-            }
+            if (path) setOpenedCategoryPath(path);
         }
     };
 
-    const handleCategoryHover = async (
-        category: ICategory,
-        parentPath: ICategory[] = [],
-    ) => {
-        if (hoverTimeoutRef.current) {
-            clearTimeout(hoverTimeoutRef.current);
-            hoverTimeoutRef.current = null;
-        }
-
+    const handleCategoryHover = async (category: ICategory, parentPath: ICategory[] = []) => {
         const newPath = [...parentPath, category];
         setHoveredCategoryPath(newPath);
-        setHoveredCategory(category);
 
         if (!loadedChildren[category.uuid] && category.children === null) {
             const childCategories = await fetchChildCategories(category.uuid);
-            setLoadedChildren((prev) => ({
-                ...prev,
-                [category.uuid]: childCategories,
-            }));
-        }
-    };
-
-    const handleCategoryHoverEnd = (category: ICategory) => {
-        hoverTimeoutRef.current = setTimeout(() => {
-            setHoveredCategory((current) => {
-                if (current?.uuid === category.uuid) {
-                    return null;
-                }
-                return current;
-            });
-            setHoveredCategoryPath((currentPath) => {
-                if (currentPath.some((cat) => cat.uuid === category.uuid)) {
-                    return [];
-                }
-                return currentPath;
-            });
-        }, 150);
-    };
-
-    const handleContainerClick = (e: React.MouseEvent) => {
-        if (!(e.target as HTMLElement).closest('.category-item')) {
-            setOpenedCategoryPath([]);
+            setLoadedChildren(prev => ({ ...prev, [category.uuid]: childCategories }));
         }
     };
 
@@ -151,39 +64,22 @@ function CategoriesList() {
         return loadedChildren[category.uuid] || category.children || [];
     };
 
-    const isCategoryInHoverPath = (category: ICategory): boolean => {
-        return hoveredCategoryPath.some((cat) => cat.uuid === category.uuid);
-    };
-
     const handleClickOutside = (event: MouseEvent) => {
-        if (
-            menuRef.current &&
-            !menuRef.current.contains(event.target as Node)
-        ) {
+        if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
             setOpenedCategoryPath([]);
             setHoveredCategoryPath([]);
-            setHoveredCategory(null);
         }
     };
 
     useEffect(() => {
         if (categoryId && categories.data.length > 0) {
-            const findCategoryPath = (
-                cats: ICategory[],
-                targetUuid: string,
-                currentPath: ICategory[] = [],
-            ): ICategory[] | null => {
+            const findCategoryPath = (cats: ICategory[], targetUuid: string, currentPath: ICategory[] = []): ICategory[] | null => {
                 for (const cat of cats) {
                     const newPath = [...currentPath, cat];
                     if (cat.uuid === targetUuid) return newPath;
-                    const childrenToCheck =
-                        loadedChildren[cat.uuid] || cat.children || [];
+                    const childrenToCheck = loadedChildren[cat.uuid] || cat.children || [];
                     if (childrenToCheck.length > 0) {
-                        const foundPath = findCategoryPath(
-                            childrenToCheck,
-                            targetUuid,
-                            newPath,
-                        );
+                        const foundPath = findCategoryPath(childrenToCheck, targetUuid, newPath);
                         if (foundPath) return foundPath;
                     }
                 }
@@ -191,10 +87,7 @@ function CategoriesList() {
             };
 
             const path = findCategoryPath(categories.data, categoryId);
-            if (path) {
-                setOpenedCategoryPath(path);
-                setClickedCategory(path[path.length - 1]);
-            }
+            if (path) setOpenedCategoryPath(path);
         }
     }, [categoryId, categories.data, loadedChildren]);
 
@@ -203,21 +96,8 @@ function CategoriesList() {
     }, [dispatch]);
 
     useEffect(() => {
-        return () => {
-            if (hoverTimeoutRef.current) {
-                clearTimeout(hoverTimeoutRef.current);
-            }
-        };
-    }, []);
-
-    useEffect(() => {
         document.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-            if (hoverTimeoutRef.current) {
-                clearTimeout(hoverTimeoutRef.current);
-            }
-        };
+        return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
     if (loading) return <div>Loading...</div>;
@@ -228,11 +108,8 @@ function CategoriesList() {
             <div
                 ref={menuRef}
                 className="hidden desktop:flex desktop:flex-col gap-[10px] h-fit w-[353px] items-start bg-white p-[30px] pb-[19px] rounded-[20px] relative"
-                onClick={handleContainerClick}
             >
-                <h1 className="text-2xl/[140%] font-bold mb-[20px]">
-                    Каталог товаров
-                </h1>
+                <h1 className="text-2xl/[140%] font-bold mb-[20px]">Каталог товаров</h1>
 
                 {categories.data.map((category) => (
                     <div key={category.uuid} className="relative w-full">
@@ -241,19 +118,10 @@ function CategoriesList() {
                             props={{
                                 ...category,
                                 onCategoryClick: handleCategoryClick,
-                                isActive: openedCategoryPath.some(
-                                    (cat) => cat.uuid === category.uuid,
-                                ),
-                                isClicked:
-                                    clickedCategory?.uuid === category.uuid,
+                                isActive: openedCategoryPath.some(cat => cat.uuid === category.uuid),
                                 children: getCategoryChildren(category),
                             }}
-                            onMouseEnter={() =>
-                                handleCategoryHover(category, [])
-                            }
-                            onMouseLeave={() =>
-                                handleCategoryHoverEnd(category)
-                            }
+                            onMouseEnter={() => handleCategoryHover(category, [])}
                         />
                     </div>
                 ))}
@@ -261,10 +129,8 @@ function CategoriesList() {
                 {hoveredCategoryPath.map((category, level) => {
                     const children = getCategoryChildren(category);
                     const nextCategoryInPath = hoveredCategoryPath[level + 1];
-                    const shouldShowChildren =
-                        children.length > 0 &&
-                        (level === hoveredCategoryPath.length - 1 ||
-                            nextCategoryInPath?.uuid !== hoveredCategory?.uuid);
+                    const shouldShowChildren = children.length > 0 && 
+                        (level === hoveredCategoryPath.length - 1 || nextCategoryInPath?.uuid !== category.uuid);
 
                     if (!shouldShowChildren) return null;
 
@@ -274,13 +140,7 @@ function CategoriesList() {
                             parentCategory={category}
                             level={level}
                             onCategoryClick={handleCategoryClick}
-                            onCategoryHover={(childCategory) =>
-                                handleCategoryHover(
-                                    childCategory,
-                                    hoveredCategoryPath.slice(0, level + 1),
-                                )
-                            }
-                            onCategoryHoverEnd={handleCategoryHoverEnd}
+                            onCategoryHover={(childCategory) => handleCategoryHover(childCategory, hoveredCategoryPath.slice(0, level + 1))}
                             openedCategoryPath={openedCategoryPath}
                             children={children}
                             isHovered={true}
@@ -296,16 +156,10 @@ function CategoriesList() {
                             parentCategory={category}
                             level={index}
                             onCategoryClick={handleCategoryClick}
-                            onCategoryHover={(childCategory) =>
-                                handleCategoryHover(
-                                    childCategory,
-                                    openedCategoryPath.slice(0, index + 1),
-                                )
-                            }
-                            onCategoryHoverEnd={handleCategoryHoverEnd}
+                            onCategoryHover={(childCategory) => handleCategoryHover(childCategory, openedCategoryPath.slice(0, index + 1))}
                             openedCategoryPath={openedCategoryPath}
                             children={children}
-                            isHovered={isCategoryInHoverPath(category)}
+                            isHovered={hoveredCategoryPath.some(cat => cat.uuid === category.uuid)}
                         />
                     ) : null;
                 })}

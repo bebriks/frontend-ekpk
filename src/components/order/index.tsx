@@ -1,8 +1,9 @@
-import type { ICartItem } from '../../types/types';
-import { Button } from '../button';
-import { Checkbox } from '../checkbox';
-import { Toggle } from '../toggle';
-import { OrderItem } from './item/inedx';
+import type { ICartItem } from 'src/types/types';
+import { Button } from '@components/button';
+import { Checkbox } from '@components/checkbox';
+import { Toggle } from '@components/toggle';
+import { OrderItem } from '@components/order/item';
+import saleImage from '/src/assets/Sale.svg'
 
 interface OrderProps {
     cart: ICartItem[];
@@ -36,7 +37,7 @@ export const Order = (props: OrderProps) => {
                         <p className="text-xs">Осталось 3250 р</p>
                     </div>
                     <img
-                        src="/public/Sale.svg"
+                        src={saleImage}
                         alt="sale"
                         className="w-8 h-8"
                     />

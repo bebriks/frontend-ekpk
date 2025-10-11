@@ -3,8 +3,8 @@ import {
     createSlice,
     type PayloadAction,
 } from '@reduxjs/toolkit';
-import type { ICartItem } from '../../types/types';
-import type { RootState } from '../store';
+import type { ICartItem } from 'src/types/types';
+import type { RootState } from '@service/store';
 
 export interface ICartState {
     items: ICartItem[];
@@ -188,7 +188,7 @@ export const cartSlice = createSlice({
             })
             .addCase(saveCartToStorage.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.error.message || 'Failed to save cart';
+                state.error = action.error.message || 'Failed';
             })
             .addCase(loadCartFromStorage.pending, (state) => {
                 state.loading = true;

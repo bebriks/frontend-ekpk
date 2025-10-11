@@ -6,15 +6,16 @@ import {
     removeFromCart,
     loadCartFromStorage,
     saveCartToStorage,
-} from '../../service/reducers/cart-reducer';
+} from '@service/reducers/cart-reducer';
 import {
     selectCartItems,
     selectCartLoading,
     selectCartError,
-} from '../../service/reducers/cart-reducer';
-import { useAppDispatch, useAppSelector } from '../../service/hooks';
-import { CartItem } from '../../components/product-cart';
-import { Order } from '../../components/order';
+} from '@service/reducers/cart-reducer';
+import { useAppDispatch, useAppSelector } from '@service/hooks';
+import { CartItem } from '@components/product-cart';
+import { Order } from '@components/order';
+import BagImage from '/src/assets/Bag.svg'
 
 export const CartPage = () => {
     const dispatch = useAppDispatch();
@@ -65,7 +66,7 @@ export const CartPage = () => {
             <div className="flex p-7.5 bg-white flex-col items-center rounded-[20px]">
                 <div className="flex flex-col items-center mb-10">
                     <div className="bg-background p-[12.5px] rounded-[10px] w-fit mb-5">
-                        <img src="/public/bag.svg" alt="bag" className="bag" />
+                       <img src={BagImage} alt="bag" className="bag" />
                     </div>
                     <h1 className="text-3xl/[130%] font-bold mb-2.5">
                         Ваша корзина пока пуста.

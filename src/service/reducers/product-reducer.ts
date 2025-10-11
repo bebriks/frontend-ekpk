@@ -3,8 +3,8 @@ import {
     createSlice,
     type PayloadAction,
 } from '@reduxjs/toolkit';
-import type { RootState } from '../store';
-import type { IProduct, IProductsMeta } from '../../types/types';
+import type { RootState } from '@service/store';
+import type { IProduct, IProductsMeta } from 'src/types/types';
 
 interface IProducts {
     data: IProduct[];
@@ -73,7 +73,7 @@ export const fetchProducts = createAsyncThunk(
         if (page) url.searchParams.set('page', page.toString());
 
         const response = await fetch(url);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!response.ok) throw new Error('Failed to fetch products');
         const { data, meta } = await response.json();
         return { data, params, meta };
     },

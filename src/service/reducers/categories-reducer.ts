@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import type { RootState } from '../store';
-import type { ICategory } from '../../types/types';
+import type { RootState } from '@service/store';
+import type { ICategory } from 'src/types/types';
 
 interface ICategories {
     data: ICategory[];
@@ -23,12 +23,24 @@ export const fetchCategories = createAsyncThunk(
     async () => {
         const response = await fetch('https://api.aspros.ru/api/categories');
         if (!response.ok) {
-            throw new Error('Network response was not ok');
+            throw new Error('Failed to fetch categories');
         }
         const data = await response.json();
         return data.data;
     },
 );
+
+    export const fetchChildCategories = async (categoryUuid: string): Promise<ICategory[]> => {
+        try {
+            const response = await fetch(`https://api.aspros.ru/api/categories/${categoryUuid}`);
+            if (!response.ok) throw new Error('Failed to fetch child categories');
+            const data = await response.json();
+            return data.data.children || [];
+        } catch (error) {
+            console.error('Failed to fetch child categories:', error);
+            return [];
+        }
+    };
 
 export const fetchCategoryById = createAsyncThunk(
     'categories/fetchCategoryById',
@@ -37,7 +49,7 @@ export const fetchCategoryById = createAsyncThunk(
             `https://api.aspros.ru/api/categories/${categoryUuid}`,
         );
         if (!response.ok) {
-            throw new Error('Network response was not ok');
+            throw new Error('Failed to fetch child categories by id');
         }
         const data = await response.json();
         return data.data;
@@ -64,7 +76,7 @@ export const categoriesSlice = createSlice({
             })
             .addCase(fetchCategories.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.error.message || 'Something went wrong';
+                state.error = action.error.message || 'Failed';
             })
             .addCase(fetchCategoryById.pending, (state) => {
                 state.loading = true;
@@ -76,7 +88,7 @@ export const categoriesSlice = createSlice({
             })
             .addCase(fetchCategoryById.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.error.message || 'Something went wrong';
+                state.error = action.error.message || 'Failed';
             });
     },
 });
