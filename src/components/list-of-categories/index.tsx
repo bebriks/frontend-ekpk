@@ -7,6 +7,7 @@ import { CategoryChildren } from '../category/children';
 import { setCurrentCategory } from '../../service/reducers/categories-reducer';
 import { useParams } from 'react-router-dom';
 import type { NodeRuntime } from 'node:inspector/promises';
+import { setParams } from '../../service/reducers/product-reducer';
 
 function CategoriesList() {
     const { categoryId } = useParams();
@@ -55,7 +56,7 @@ function CategoriesList() {
     const handleCategoryClick = async (category: ICategory) => {
         setClickedCategory(category);
         setCurrentCategory(category.uuid);
-
+        setParams({ categoryId: category.uuid })
         if (!loadedChildren[category.uuid] && category.children === null) {
             const childCategories = await fetchChildCategories(category.uuid);
             setLoadedChildren((prev) => ({

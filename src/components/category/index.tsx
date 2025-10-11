@@ -13,7 +13,7 @@ function CategoryItem({
     props,
     onMouseEnter,
 }: CategoryItemComponentProps) {
-    const { uuid, name, children, onCategoryClick } = props;
+    const { uuid, name, onCategoryClick } = props;
 
     const handleClick = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -34,9 +34,7 @@ function CategoryItem({
         >
             <div className="flex w-full justify-between align-middle content-center items-center mb-[10px]">
                 <p className="">{name}</p>
-                {children && children.length > 0 && (
-                    <p className="text-xl/[140%]">{`>`}</p>
-                )}
+                <p className="text-xl/[140%]">{`>`}</p>
             </div>
         </Link>
     );

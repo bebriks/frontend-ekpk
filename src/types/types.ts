@@ -11,17 +11,6 @@ export interface IImage {
     card_url: string;
 }
 
-/* export interface IProductProperties {
-  "Тип вакууматора"?: string;
-  "Намотка, м": string;
-  "Вид": string;
-  "Материал": string;
-  "Цвет": string;
-  "Диаметр ролика, мм"?: string;
-  "Диаметр втулки, мм"?: string;
-  "Назначение упаковки": string;
-} */
-
 export interface IProductProperties {
     'Вес пакета, г': string;
     Клапан: string;
@@ -42,22 +31,6 @@ export interface IProductProperties {
     'Длина, мм': string;
     'Клеевой слой': string;
 }
-
-/* export interface IProduct {
-  uuid: string;
-  name: string;
-  description: string;
-  slug: string;
-  category_uuid: string;
-  offers_min_price: string;
-  offers: IOffer[];
-  min_purchase_count: string;
-  availability: string;
-  article: string;
-  in_cart: boolean;
-  images: IImage[];
-  properties: IProperties;
-} */
 
 export interface IProduct {
     uuid: string;
@@ -132,4 +105,12 @@ export interface ICartItem {
     productUuid: string;
     quantity: number;
     product: IProduct;
+}
+
+export interface IProductsMeta {
+    total: number
+    current_page: number
+    last_page: number
+    per_page: number
+    cached_at: string
 }

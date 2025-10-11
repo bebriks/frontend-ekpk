@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../service/hooks';
 import {
     selectIsInCart,
@@ -10,7 +11,7 @@ import type { IProduct } from '../../types/types';
 import { Counter } from '../counter';
 
 function Card(props: IProduct, className?: string) {
-    const { article, name, images, offers_min_price } = props;
+    const { article, name, images, offers_min_price, slug } = props;
     const dispatch = useAppDispatch();
     const isInCart = useAppSelector(selectIsInCart(props.uuid));
     const quantityInCart = useAppSelector(selectCartItemQuantity(props.uuid));
@@ -55,7 +56,7 @@ function Card(props: IProduct, className?: string) {
             <div
                 className={`flex flex-col justify-center items-center laptop:w-[209px] desktop:w-[222px] w-[142px] ${className}`}
             >
-                <div className="flex flex-col laptop:w-[209px] desktop:w-[222px] w-[142px] justify-center">
+                <Link to={`/product/${slug}`} className="flex flex-col laptop:w-[209px] desktop:w-[222px] w-[142px] justify-center">
                     <img
                         src={
                             images[0]?.card_url || '../../../public/image 9.jpg'
@@ -96,7 +97,7 @@ function Card(props: IProduct, className?: string) {
                             )}
                         </div>
                     </div>
-                </div>
+                </Link>
                 <Counter
                     data={props}
                     onInc={handleIncrement}

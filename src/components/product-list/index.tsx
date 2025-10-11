@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../../service/hooks';
 import { fetchProducts } from '../../service/reducers/product-reducer';
 import { Card } from '../../components/card';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { fetchCategoryById } from '../../service/reducers/categories-reducer';
 
 function ProductList() {
@@ -14,25 +14,26 @@ function ProductList() {
     const loading = useAppSelector((state) => state.products.loading);
     const error = useAppSelector((state) => state.products.error);
     const dispatch = useAppDispatch();
-    const navigate = useNavigate();
 
     useEffect(() => {
         if (params.categoryId) {
             dispatch(
                 fetchProducts({
-                    categoryId: params.categoryId,
+                categoryId: params.categoryId,
+                page: products.currentParams.page || 1
                 }),
             );
             dispatch(fetchCategoryById(params?.categoryId));
-        } else {
-            dispatch(fetchProducts({}));
+            } else {
+            dispatch(fetchProducts({
+                page: products.currentParams.page || 1
+            }));
         }
-    }, [dispatch, category, navigate, params.categoryId]);
+    }, [dispatch, category, params.categoryId, products.currentParams.page]);
 
     if (loading) return <div>Loading...</div>;
     if (error) return <div>Error: {error}</div>;
-    if (products.data.length === 0)
-        return <div className="text-2xl">Ничего нет</div>;
+    if (products.data.length === 0) return <div className="text-2xl">Ничего нет</div>;
     return (
         <div className="flex flex-wrap gap-[10px] justify-center">
             {products.data.map((product) => (

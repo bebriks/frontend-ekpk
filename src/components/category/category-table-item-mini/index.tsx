@@ -9,7 +9,7 @@ interface CategoryTableItemProps {
     category: ICategory;
 }
 
-function CategoryTableItem(props: CategoryTableItemProps) {
+function CategoryTableItemMini(props: CategoryTableItemProps) {
     const { category } = props;
 
     const [active, setActive] = useState<ICategory | null>(null);
@@ -43,4 +43,4 @@ function CategoryTableItem(props: CategoryTableItemProps) {
     );
 }
 
-export { CategoryTableItem };
+export { CategoryTableItemMini };

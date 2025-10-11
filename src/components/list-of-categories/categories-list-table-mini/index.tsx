@@ -3,9 +3,9 @@ import { useAppDispatch, useAppSelector } from '../../../service/hooks';
 
 import { fetchCategoryById } from '../../../service/reducers/categories-reducer';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CategoryTableItem } from '../../category/category-table-item';
+import { CategoryTableItemMini } from '../../category/category-table-item-mini';
 
-function CategoryTableList() {
+function CategoryTableListMini() {
     const { categoryId } = useParams();
     const category = useAppSelector(
         (state) => state.categories.currentCategoriesById,
@@ -41,16 +41,17 @@ function CategoryTableList() {
     return (
         <div className="flex-1 p-6 bg-white h-fit rounded-[10px] laptop:rounded-[20px]">
             <div className="flex flex-wrap gap-2.5 max-w">
-                {category?.children &&
-                    category.children!.map((childCategory) => (
-                        <CategoryTableItem
-                            key={childCategory.uuid}
-                            category={childCategory}
-                        />
-                    ))}
+
+            {category?.children &&
+                category.children!.map((childCategory) => (
+                    <CategoryTableItemMini
+                        key={childCategory.uuid}
+                        category={childCategory}
+                    />
+                ))}
             </div>
         </div>
     );
 }
 
-export { CategoryTableList };
+export { CategoryTableListMini };
