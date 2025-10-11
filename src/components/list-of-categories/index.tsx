@@ -56,7 +56,7 @@ function CategoriesList() {
     const handleCategoryClick = async (category: ICategory) => {
         setClickedCategory(category);
         setCurrentCategory(category.uuid);
-        setParams({ categoryId: category.uuid })
+        setParams({ categoryId: category.uuid });
         if (!loadedChildren[category.uuid] && category.children === null) {
             const childCategories = await fetchChildCategories(category.uuid);
             setLoadedChildren((prev) => ({

@@ -26,7 +26,10 @@ function Main() {
                         path="/products/:categoryId"
                         element={<Products />}
                     />
-                    <Route path="/product/:productSlug" element={<ProductPage />} />
+                    <Route
+                        path="/product/:productSlug"
+                        element={<ProductPage />}
+                    />
                     <Route path="/cart" element={<CartPage />} />
                 </Routes>
             </div>

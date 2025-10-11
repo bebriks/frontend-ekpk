@@ -19,21 +19,24 @@ function ProductList() {
         if (params.categoryId) {
             dispatch(
                 fetchProducts({
-                categoryId: params.categoryId,
-                page: products.currentParams.page || 1
+                    categoryId: params.categoryId,
+                    page: products.currentParams.page || 1,
                 }),
             );
             dispatch(fetchCategoryById(params?.categoryId));
-            } else {
-            dispatch(fetchProducts({
-                page: products.currentParams.page || 1
-            }));
+        } else {
+            dispatch(
+                fetchProducts({
+                    page: products.currentParams.page || 1,
+                }),
+            );
         }
     }, [dispatch, category, params.categoryId, products.currentParams.page]);
 
     if (loading) return <div>Loading...</div>;
     if (error) return <div>Error: {error}</div>;
-    if (products.data.length === 0) return <div className="text-2xl">Ничего нет</div>;
+    if (products.data.length === 0)
+        return <div className="text-2xl">Ничего нет</div>;
     return (
         <div className="flex flex-wrap gap-[10px] justify-center">
             {products.data.map((product) => (

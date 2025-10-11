@@ -1,10 +1,14 @@
-import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import {
+    createAsyncThunk,
+    createSlice,
+    type PayloadAction,
+} from '@reduxjs/toolkit';
 import type { RootState } from '../store';
 import type { IProduct, IProductsMeta } from '../../types/types';
 
 interface IProducts {
     data: IProduct[];
-    meta: IProductsMeta | null
+    meta: IProductsMeta | null;
     currentParams: FetchProductsParams;
     loading: boolean;
     error: string | null;
@@ -14,7 +18,7 @@ const getInitialParams = (): FetchProductsParams => {
     if (typeof window === 'undefined') {
         return { page: 1 };
     }
-    
+
     try {
         const stored = sessionStorage.getItem('products_currentParams');
         if (stored) {
@@ -23,14 +27,17 @@ const getInitialParams = (): FetchProductsParams => {
     } catch (error) {
         console.error('Failed to parse stored params:', error);
     }
-    
+
     return { page: 1 };
 };
 
 const saveParamsToStorage = (params: FetchProductsParams) => {
     if (typeof window !== 'undefined') {
         try {
-            sessionStorage.setItem('products_currentParams', JSON.stringify(params));
+            sessionStorage.setItem(
+                'products_currentParams',
+                JSON.stringify(params),
+            );
         } catch (error) {
             console.error('Failed to save params to storage:', error);
         }
@@ -53,9 +60,11 @@ interface FetchProductsParams {
 
 export const fetchProducts = createAsyncThunk(
     'products/fetchProducts',
-    async (params: FetchProductsParams = {
-        page: 1
-    }) => {
+    async (
+        params: FetchProductsParams = {
+            page: 1,
+        },
+    ) => {
         const { categoryId, limit, page } = params;
         const url = new URL('https://api.aspros.ru/api/products');
 
@@ -86,7 +95,7 @@ export const productSlice = createSlice({
         clearParams: (state) => {
             state.currentParams = { page: 1 };
             saveParamsToStorage({ page: 1 });
-        }
+        },
     },
     extraReducers: (builder) => {
         builder

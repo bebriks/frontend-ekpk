@@ -56,7 +56,10 @@ function Card(props: IProduct, className?: string) {
             <div
                 className={`flex flex-col justify-center items-center laptop:w-[209px] desktop:w-[222px] w-[142px] ${className}`}
             >
-                <Link to={`/product/${slug}`} className="flex flex-col laptop:w-[209px] desktop:w-[222px] w-[142px] justify-center">
+                <Link
+                    to={`/product/${slug}`}
+                    className="flex flex-col laptop:w-[209px] desktop:w-[222px] w-[142px] justify-center"
+                >
                     <img
                         src={
                             images[0]?.card_url || '../../../public/image 9.jpg'

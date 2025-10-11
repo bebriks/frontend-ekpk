@@ -108,9 +108,9 @@ export interface ICartItem {
 }
 
 export interface IProductsMeta {
-    total: number
-    current_page: number
-    last_page: number
-    per_page: number
-    cached_at: string
+    total: number;
+    current_page: number;
+    last_page: number;
+    per_page: number;
+    cached_at: string;
 }

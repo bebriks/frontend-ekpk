@@ -41,14 +41,13 @@ function CategoryTableListMini() {
     return (
         <div className="flex-1 p-6 bg-white h-fit rounded-[10px] laptop:rounded-[20px]">
             <div className="flex flex-wrap gap-2.5 max-w">
-
-            {category?.children &&
-                category.children!.map((childCategory) => (
-                    <CategoryTableItemMini
-                        key={childCategory.uuid}
-                        category={childCategory}
-                    />
-                ))}
+                {category?.children &&
+                    category.children!.map((childCategory) => (
+                        <CategoryTableItemMini
+                            key={childCategory.uuid}
+                            category={childCategory}
+                        />
+                    ))}
             </div>
         </div>
     );

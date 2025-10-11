@@ -19,7 +19,7 @@ function CategoryTableItemBase(props: CategoryTableItemProps) {
     const navigate = useNavigate();
     useEffect(() => {
         if (active) {
-            if(active.children && active.children!.length > 0) {
+            if (active.children && active.children!.length > 0) {
                 dispatch(fetchCategoryById(active?.uuid));
                 navigate(`/categories/${active?.uuid}`);
             } else {
@@ -34,7 +34,7 @@ function CategoryTableItemBase(props: CategoryTableItemProps) {
             onClick={() => setActive(category)}
             className="cursor-pointer flex flex-col border border-stroke rounded-[10px] items-center w-full p-5 max-w-[163px] laptop:max-w-[246px] text-start hover:bg-background active:bg-background hover:border-background  active:border-background"
         >
-                        <img
+            <img
                 src={category.image_url || '/public/image 9.jpg'}
                 alt="product"
                 className="w-[123px] h-[123px] laptop:w-[207px] laptop:h-[207px]"
