@@ -80,6 +80,10 @@ npm run preview
 ![Alt text](/screenshots/products-1920px.png?raw=true "Продукты")
 ## Продукты мобильный
 ![Alt text](/screenshots/products-mobile.png?raw=true "Продукты мобилльные")
+## Страница продукта
+![Alt text](/screenshots/product.png?raw=true "Страница продукта")
+## Страница продукта мобильный
+![Alt text](/screenshots/product-mobile.png?raw=true "Страница продукта мобильный")
 ## Пагинация
 ![Alt text](/screenshots/pagination.png?raw=true "Пагинация")
 ## Корзина

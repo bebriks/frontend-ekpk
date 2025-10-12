@@ -81,11 +81,11 @@ function ProductPage() {
 
     const mainOffer = product.offers[0];
     const minPurchase = parseInt(product['Мин. покупка, шт.']) || 1;
-    const isAvailable = product.Наличие !== 'Нет в наличии';
+    const isAvailable = product.Наличие === 'Да в наличии';
 
     return (
         <div className="w-full max-w-[375px] laptop:max-w-[944px] desktop:max-w-[1440px] rounded-[20px]">
-            <nav className="py-4  mb-5 rounded-[20px] bg-white max-w-[20%]">
+            <nav className="py-4  mb-5 rounded-[20px] bg-white max-w-[50%] laptop:max-w-[20%]">
                 <div className="container mx-auto px-4 w-full">
                     <button
                         onClick={() => navigate(-1)}
@@ -138,7 +138,7 @@ function ProductPage() {
                         </div>
                     </div>
 
-                    <div className="product-info flex flex-col items-start text-start">
+                    <div className="product-info flex flex-col items-center laptop:items-start text-start ">
                         <h1 className="text-3xl font-bold mb-4 text-black">
                             {product.name}
                         </h1>
@@ -156,11 +156,11 @@ function ProductPage() {
                             className={`mb-6 p-3 rounded-lg ${
                                 isAvailable
                                     ? 'bg-light-green text-green'
-                                    : 'bg-red-50 text-red'
+                                    : 'bg-background text-deep-blue'
                             }`}
                         >
                             <span className="font-medium">
-                                {product.Наличие}
+                                {product.Наличие || 'Под заказ'}
                             </span>
                         </div>
 
@@ -185,11 +185,11 @@ function ProductPage() {
                             <button
                                 onClick={() => handleIncrement(product.uuid)}
                                 disabled={!isAvailable}
-                                className="w-full bg-blue-color text-white py-3 px-6 rounded-lg hover:bg-blue-color_active disabled:bg-gray disabled:cursor-not-allowed transition-colors mb-6"
+                                className={`${!isAvailable && 'text-deep-blue bg-background'} w-full bg-blue-color text-white py-3 px-6 rounded-[10px] disabled:cursor-not-allowed mb-6`}
                             >
                                 {isAvailable
                                     ? 'Добавить в корзину'
-                                    : 'под заказ'}
+                                    : 'Под заказ'}
                             </button>
                         )}
 
